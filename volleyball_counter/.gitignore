@@ -1,0 +1,11 @@
+.venv/
+.work/
+__pycache__/
+*.db*
+*.zip
+*.log
+*.pem
+database/phone_known_hosts*
+/移动端排球垫球计数系统/
+/volley-web.tar
+/volley-web/

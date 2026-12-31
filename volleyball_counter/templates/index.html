@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>Volley · 排球垫球计数器</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="#home"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#f65c23"/><g stroke="white" stroke-width="2.2"><path id="seam" d="M20 20Q12 8 22 1M26 17Q21 8 29 4"/><use href="#seam" transform="rotate(120 20 20)"/><use href="#seam" transform="rotate(240 20 20)"/></g></svg>Volley</a>
+ <nav><a href="#home" data-i="home">训练</a><a href="#history" data-i="history">记录</a><a href="#settings" data-i="gear">设置</a></nav>
+</div></header>
+<main class="wrap">
+<div id="pending" hidden><span></span><button id="sync">重新同步</button></div>
+<section id="home">
+ <div class="hero">
+  <div class="copy">
+   <div class="eyebrow"><b></b> VOLLEY · 球轨迹识别</div>
+   <h1>排球垫球计数器</h1>
+   <p><span>正面或侧面，自垫或对墙。<br></span>球离臂、回到前臂并再次弹起，记 1 次。</p>
+   <div class="actions"><button class="primary" data-i="camera" id="prepare">开始训练</button><button class="light" id="demo" data-i="play">体验演示</button></div>
+  </div>
+ </div>
+ <div class="quick"><button id="importVideo" data-i="play">视频计数</button><span>选取本机训练视频，视频不会上传</span></div>
+ <input type="file" id="clip" accept="video/*" hidden>
+ <div class="dashboard">
+  <article><div class="row"><h2 data-i="chart">今日训练</h2><a href="#history">全部记录 ›</a></div>
+   <div class="stats" id="today"></div>
+   <div class="goal"><span data-i="target">单组目标 <strong id="target"></strong></span><a href="#settings">调整目标</a></div>
+  </article>
+  <article class="guide"><h2 data-i="bulb">训练前准备</h2>
+   <p data-i="phone">固定机位，让球、前臂和脚同时入镜</p>
+   <p data-i="focus">自垫留出头顶空间，对墙时侧拍整条球路</p>
+   <p data-i="person">第一拍起球，下一拍起计。落地后重新起球</p>
+  </article>
+ </div>
+ <p class="privacy" data-i="lock">视频仅在本机处理，保存时只提交训练数据</p>
+</section>
+<section id="training" hidden>
+ <div class="row"><h2 id="mode">垫球训练</h2><small id="connection"></small></div>
+ <div class="live">
+  <div class="frame">
+   <video playsinline muted autoplay></video><canvas id="overlay" width="640" height="480"></canvas>
+   <span id="badge"></span><span id="trackStatus"></span><div id="cover" hidden></div>
+  </div>
+  <div class="controls">
+   <div class="row"><span id="amount">0</span><div><strong id="timer">00:00</strong><small>训练时长</small></div></div>
+   <progress max="20" value="0"></progress>
+   <div class="row"><small id="progressText"></small><small id="fps"></small></div>
+   <p id="hint" role="status"></p>
+   <label class="ballSetting">球面主色<select id="ballColor" aria-label="球面主色"><option value="auto">自动识别</option><option value="yellow">黄色 / 黄蓝</option><option value="white">白色为主</option><option value="color">红色 / 蓝色</option></select></label>
+   <div class="actions"><button class="primary" id="toggle">开始计数</button><button id="finish">结束</button></div>
+  </div>
+ </div>
+</section>
+<section id="result" hidden class="narrow">
+ <article>
+  <div class="row"><h2 id="resultTitle"></h2><span id="tag"></span></div>
+  <div class="stats" id="summary"></div><p id="review"></p>
+  <label for="note">训练备注</label><textarea id="note" maxlength="200" placeholder="记录今天的手感或训练条件（选填）"></textarea>
+  <div id="recordInfo"></div>
+  <div class="actions"><button class="primary" id="save">保存记录</button><button id="again">再练一组</button></div>
+  <button id="remove" hidden>删除这条记录</button>
+ </article>
+ <a class="return" href="#history">查看训练记录 ›</a>
+</section>
+<section id="history" hidden>
+ <div class="row"><h1>训练记录</h1><button data-i="download" id="export">导出 CSV</button></div>
+ <div class="filters"><select id="type" aria-label="记录类型"><option value="all">全部记录</option><option value="live">正式训练</option><option value="demo">模拟演示</option></select>
+ <input type="date" id="date" aria-label="训练日期"><button id="clear">重置</button></div>
+ <article id="list"></article>
+</section>
+<section id="settings" hidden class="narrow">
+ <h1>训练设置</h1>
+ <article><form id="form">
+  <label class="row">摄像头<select id="facing"><option value="environment">后置摄像头</option><option value="user">前置摄像头</option></select></label>
+  <label class="row">单组目标（次）<input id="goal" type="number" required min="1" max="999" inputmode="numeric"></label>
+  <label class="row">显示骨骼线<input type="checkbox" id="bones"></label>
+  <label class="row">开始前倒计时<select id="delay"><option value="0">关闭</option><option value="3">3 秒</option><option value="5">5 秒</option><option value="10">10 秒</option></select></label>
+  <small>达到目标后仍会继续计数，点击「结束」查看本组成绩。</small>
+  <button class="primary">保存设置</button>
+ </form></article>
+ <p class="privacy">设置保存在当前浏览器。球圈需跟随球移动，若跟错目标，请在训练页选择球面主色。单个镜头根据球路与前臂位置估算接触。</p>
+</section>
+</main>
+<div role="status" id="toast" hidden></div>
+<script type="module" src="/static/js/app.js"></script>
+</body></html>
