@@ -1,0 +1,1 @@
+{"name": "排球垫球计数器", "short_name": "垫球计数", "lang": "zh-CN", "start_url": "./", "scope": "./", "display": "standalone", "theme_color": "#faf9f5", "background_color": "#faf9f5", "icons": [{"src": "./volley.svg", "type": "image/svg+xml", "sizes": "any"}]}

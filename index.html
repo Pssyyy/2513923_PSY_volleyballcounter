@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>Volley · 排球垫球计数器</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172840;--muted:#58687c;--line:#e8e6de;--accent:#ed521e;--soft:#fff1e6;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:#faf9f5}
+body,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+a,button,input,select,textarea{font:inherit;color:inherit}
+a{text-decoration:none}
+button,a,select,input[type=checkbox]{cursor:pointer;touch-action:manipulation}
+button,select,input,textarea{border-radius:12px;border:1px solid #dbdfe3;background:#fff;padding:10px 16px;min-height:46px;max-width:100%}
+button{font-weight:650;border:none;background:#eef1f5;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:hover{filter:brightness(.96)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.6;cursor:default}
+button.primary{background:var(--accent);color:white;box-shadow:0 5px 12px #ca4b171e}
+.icon{width:1.25em;height:1.25em;flex:none}
+[data-i],.row,.bar,.actions,.filters,.brand,nav,.goal,.goal span,#pending{display:flex;align-items:center;gap:9px}
+.wrap{max-width:1100px;width:92%;margin:auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+.bar,.row,.goal,#pending{justify-content:space-between}
+.bar{height:80px}
+.brand{font:bold italic 32px Arial,sans-serif;font-weight:1000;letter-spacing:-1.6px}
+.brand svg{width:38px}
+nav a{color:#5f6977;font-weight:600;padding:12px 21px;border-radius:14px}
+nav a.active{background:var(--soft);color:#d44414}
+main{padding:32px 0 calc(28px + env(safe-area-inset-bottom))}
+.hero{border-radius:28px;overflow:hidden;position:relative;background:#fff0dc url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MDAgNDAwIiBmaWxsPSJub25lIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4Mj0iLjkiIHkyPSIuNiI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjFkYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYmU4MCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImZhZGUiPjxzdG9wIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii4zNCIgc3RvcC1jb2xvcj0id2hpdGUiLz48L2xpbmVhckdyYWRpZW50PgogPG1hc2sgaWQ9Im1hc2siPjxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2ZhZGUpIi8+PC9tYXNrPgogPHBhdHRlcm4gaWQ9Im5ldCIgd2lkdGg9IjI3IiBoZWlnaHQ9IjI1IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMCAyNVYwSDI3IiBzdHJva2U9IiM4NTQzMzQiIHN0cm9rZS13aWR0aD0iMi43Ii8+PC9wYXR0ZXJuPgogPHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSI3IiBoZWlnaHQ9IjciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgcj0iMS4zIiBjeD0iMyIgY3k9IjMiIGZpbGw9IiNlODZkMzIiLz48L3BhdHRlcm4+CiA8cmFkaWFsR3JhZGllbnQgaWQ9InNoYWRlIiBjeD0iLjM0IiBjeT0iLjIzIiByPSIuNzgiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjI4Ii8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE1MjA1MCIgc3RvcC1vcGFjaXR5PSIuMzIiLz48L3JhZGlhbEdyYWRpZW50PgogPGNsaXBQYXRoIGlkPSJiYWxsIj48Y2lyY2xlIHI9IjExOSIvPjwvY2xpcFBhdGg+CiA8ZyBpZD0icGFuZWwiIHN0cm9rZT0iIzEyMjU0YSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogPHBhdGggZD0iTTAgMFEtMjMgLTc4IDM3IC0xMTlRMTEyIC0xMDkgMTI1IC0xNFE2OSAtMjcgMCAwIiBmaWxsPSIjZmFmOWViIi8+CiA8cGF0aCBkPSJNNTEgLTEyUTMyIC05MyA2MCAtMTA4UTkwIC05MSAxMDEgLTc1UTgxIC02NiA5MyAtMTZaIiBmaWxsPSIjMTc0NDk2Ii8+CiA8cGF0aCBkPSJNMCAwUS0yMyAtNzggMzcgLTExOU01MSAtMTJRMzIgLTkzIDYwIC0xMDhNOTMgLTE2UTgxIC02NiAxMDEgLTc1Ii8+CiA8L2c+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNtYXNrKSI+CjxwYXRoIGZpbGw9InVybCgjYmcpIiBkPSJNMCAwSDcwMFY0MDBIMHoiLz4KPGNpcmNsZSBjeD0iNDU2IiBjeT0iMjMwIiByPSIyMDMiIGZpbGw9IiNmZmY1ZDMiIG9wYWNpdHk9Ii43MyIvPgo8cGF0aCBkPSJNNzYgMjM1TDUwNiAtNEg2NjBMMTQyIDI3MloiIGZpbGw9IiNmZmYzZGMiIG9wYWNpdHk9Ii43Ii8+CjxwYXRoIGQ9Ik0wIDM3N0w2MDcgOTRMMCAzOTdaIiBmaWxsPSIjZmZmMmNlIi8+CjxwYXRoIGQ9Ik0zMDAgNjNMNTQ2IC0yNEg3MDJWODNaIiBmaWxsPSJ1cmwoI2RvdHMpIiBvcGFjaXR5PSIuMzciLz4KPHBhdGggZD0iTTg0IDM1NVEzMTYgMjU4IDQ1NiAyNzZUNzE1IDE5OVY0MjJINDhaIiBmaWxsPSIjZjc5OTU3Ii8+CjxwYXRoIGQ9Ik0zOSAzODZMNzA4IDI3OFY0MTJIMFoiIGZpbGw9IiNmNDY3MmQiLz4KPHBhdGggZD0iTTQxIDQwOUw3MTYgMzA3TTMwNSAzNjBMNTAxIDQxMSIgc3Ryb2tlPSIjZmZmMGM3IiBzdHJva2Utd2lkdGg9IjQiLz4KPGcgdHJhbnNmb3JtPSJtYXRyaXgoMSAtLjMyIDAgMSAxODcgMjY2KSI+CjxwYXRoIGQ9Ik0wIDBINTgwVjEyNUgwWiIgZmlsbD0idXJsKCNuZXQpIi8+CjxwYXRoIGQ9Ik0wIDEyNUg1OTgiIHN0cm9rZT0iI2ZmZjdkZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0wIDBINTg3IiBzdHJva2U9IiM5OTQ3MmYiIHN0cm9rZS13aWR0aD0iMTYiLz4KPHBhdGggZD0iTTAgLTFINTg3IiBzdHJva2U9IiNmZmZiZWIiIHN0cm9rZS13aWR0aD0iMTIiLz4KPHBhdGggZD0iTTQwNSAtNDJWMjcxIiBzdHJva2U9IiMxODJmNTUiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDAxIC00MlYyNzEiIHN0cm9rZT0iIzQ2NjI5OSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxwYXRoIGQ9Ik0zODUgLTY3VjAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNiIvPgo8cGF0aCBkPSJNMzg1IC02N1YwIiBzdHJva2U9IiNmNDUzMjAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWRhc2hhcnJheT0iMTMgMTIiLz4KPC9nPgo8cGF0aCBkPSJNNTAgMzY3UTE4NCAyMjUgNDExIDE2OFEyNTIgMjQ3IDUwIDM2NyIgZmlsbD0iI2ZjNjgyMSIvPgo8cGF0aCBkPSJNNzAgMzg0UTIzMCAyMzggNDEyIDE5MlEyNDEgMjgwIDcwIDM4NCIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE1OCAzNTZRMjc3IDI2OSA0MjkgMjI4UTMzMiAyNzEgMTU4IDM1Nk00MyAzMTdRMTc0IDIwNSAzMzQgMTU0UTIxMyAyMDUgNDMgMzE3IiBmaWxsPSIjZmY3YjMyIi8+CjxwYXRoIGQ9Ik0xMzYgMjYzTDI0NyAyMDRNMjE0IDMyM0wzMjUgMjcxTTU0NiAxMjVsNTIgLTI3TTUyNyA5Nmw0OCAtMzEiIHN0cm9rZT0iI2ZmZjlkNSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzkyIDE4Mikgcm90YXRlKC0yMikgc2NhbGUoMS4xMikiPgo8Y2lyY2xlIHI9IjEyMSIgY3g9Ii01IiBjeT0iOCIgZmlsbD0iI2M5NGQxZiIgb3BhY2l0eT0iLjUiLz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2JhbGwpIj4KPGNpcmNsZSByPSIxMjAiIGZpbGw9IiNmZmJlMTQiLz4KPHVzZSBocmVmPSIjcGFuZWwiLz48dXNlIGhyZWY9IiNwYW5lbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTIwKSIvPjx1c2UgaHJlZj0iI3BhbmVsIiB0cmFuc2Zvcm09InJvdGF0ZSgyNDApIi8+CjxwYXRoIGQ9Ik0wIDBRNjkgLTI3IDEyNSAtMTRNMCAwUS0xMyA1NiAtNzUgMTA1TTAgMFEtMzkgLTQwIC05NyAtNjYiIHN0cm9rZT0iIzE1Mjc0YyIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxjaXJjbGUgcj0iMTIwIiBmaWxsPSJ1cmwoI3NoYWRlKSIvPgo8L2c+CjxjaXJjbGUgcj0iMTE5IiBzdHJva2U9IiMxMjI1NGEiIHN0cm9rZS13aWR0aD0iMy42Ii8+CjxwYXRoIGQ9Ik0tMTA0IC0zM1EtNzggLTExMiAzIC0xMTAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii42NCIvPgo8L2c+CjxwYXRoIGQ9Ik0yMjIgNzVoMjZtLTEzIC0xM3YyNk01MTUgMzAwaDI0bS0xMiAtMTJ2MjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9nPjwvc3ZnPgo=) right center / auto 100% no-repeat}
+.copy{position:relative;padding:52px 5%}
+.eyebrow{color:#b13e0e;font:bold 13px Arial;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+.eyebrow b{width:21px;height:14px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,#ef5b20 0 5px,transparent 5px 8px)}
+h1{font-size:30px;letter-spacing:-.03em}
+.copy h1{font-size:clamp(38px,4.4vw,56px);font-weight:900;margin:9px 0 13px;letter-spacing:-.045em}
+.copy p{font-size:18px;line-height:1.72;color:#4a5360}
+.actions{margin-top:29px;gap:12px}
+.actions button{font-size:17px;min-height:55px;padding:0 24px;border-radius:15px}
+.light{background:#fffaf1e8;border:1px solid #ecceaa}
+.dashboard{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:24px}
+article,.controls{padding:28px 30px;border-radius:23px;background:white;border:1px solid var(--line);box-shadow:0 4px 12px #19233604}
+h2{font-size:21px}
+h2 .icon{color:var(--accent)}
+.row a,.goal a,.return{font-size:14px;font-weight:600;color:#bf4415;padding:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:28px 0}
+.stats div+div{border-left:1px solid var(--line)}
+.stats strong,#timer{font:bold 36px/1.1 Arial;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stats small,#timer+small{display:block;margin-top:7px}
+small,.privacy,.guide p,#recordInfo{color:var(--muted);font-size:14px}
+.goal{background:#faf8f4;border-radius:13px;padding:9px 16px;font-size:15px}
+.goal .icon,.guide .icon{color:#e25a23}
+.guide p{margin-top:20px;font-size:15px;gap:14px;color:#414f61}
+.guide .icon{width:34px;height:34px;padding:6px;background:var(--soft);border-radius:10px}
+.privacy{justify-content:center;text-align:center;margin:24px auto;line-height:1.7}
+.narrow{max-width:590px;margin:auto}
+#form .row{border-bottom:1px solid var(--line);padding:14px 0;font-weight:600}
+#form input[type=number]{width:110px;text-align:right}
+#bones{appearance:none;width:50px;min-height:29px;padding:3px;border:none;border-radius:22px;background:#adb8c6}
+#bones:checked{background:var(--accent)}
+#bones:before{content:"";display:block;width:23px;height:23px;background:#fff;border-radius:50%}
+#bones:checked:before{margin-left:auto}
+#form small{display:block;margin:18px 0}
+#form button,#remove{width:100%;min-height:50px}
+#settings h1,#training>.row{margin-bottom:20px}
+.live{display:grid;grid-template-columns:1.65fr 1fr;gap:20px}
+.frame{position:relative;background:radial-gradient(ellipse at center,#324865,#101d33);border-radius:22px;overflow:hidden;aspect-ratio:4/3;align-self:center;width:100%}
+.frame video,.frame canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.mirror video,.mirror canvas{transform:scaleX(-1)}
+#cover{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;color:white;background:#0c1d36a6;font-weight:800}
+#badge{position:absolute;top:14px;left:14px;border-radius:9px;background:#11233dd9;padding:6px 12px;color:white;font-size:14px;z-index:1}
+.controls{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+#amount{font:bold clamp(62px,7vw,98px) Arial;letter-spacing:-.05em;color:var(--accent)}
+#amount:after{content:" 次";font-size:18px;letter-spacing:0}
+#timer{font-size:28px}
+progress{width:100%;height:10px;appearance:none;accent-color:var(--accent);margin:15px 0 10px;border:none}
+progress::-webkit-progress-bar{background:#eceff3;border-radius:9px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:9px}
+#hint,#review{padding:16px;background:#fff4e8;border-radius:12px;font-weight:600;line-height:1.55;margin:20px 0 0}
+.controls button,#result .actions button{flex:1;padding:0 5px}
+#review{margin-bottom:24px}
+textarea{width:100%;display:block;resize:vertical;margin:10px 0}
+.return{display:block;text-align:center;margin-top:18px}
+#remove{color:#af3119;margin-top:25px}
+#tag{font-size:14px;color:#b84617}
+.filters{margin:22px 0}
+.filters>*{min-width:0}
+#list{text-align:center}
+.entry{background:white;width:100%;border-radius:0;padding:16px 0;text-align:left}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry span{flex:1}
+.entry small{display:block;font-weight:400;margin-top:4px}
+.entry b{color:#d14913;font-size:20px}
+#pending{padding:12px 18px;background:#ffedcc;border-radius:14px;margin-bottom:16px}
+#toast{position:fixed;bottom:8%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:14px 22px;background:var(--ink);color:#fff;border-radius:12px;z-index:2}
+@media(max-width:1020px){
+.hero{background-size:auto 100%;background-position:calc(100% + 62px) bottom}
+.dashboard,.live{gap:14px}
+article,.controls{padding:22px}
+.guide p{font-size:14px}
+}
+@media(max-width:800px){
+.dashboard,.live{grid-template-columns:1fr}
+.wrap{max-width:620px}
+.bar{height:65px}
+.brand{font-size:25px;gap:5px}
+.brand svg{width:30px}
+nav{gap:2px}
+nav a{padding:11px 12px;font-size:15px}
+nav .icon{display:none}
+main{padding-top:18px}
+.copy{padding:28px 22px 21px}
+.copy h1{font-size:34px;margin:8px 0}
+.eyebrow{font-size:11px;letter-spacing:1.35px}
+.copy p{font-size:15px}
+.actions{margin-top:22px}
+.actions button{font-size:16px;padding:0 12px;min-height:50px}
+.hero{border-radius:21px;background-size:auto 90%;background-position:calc(100% + 68px) top}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#fff0dc 12%,transparent 38%)}
+.hero .actions button{flex:1}
+.dashboard{margin-top:15px}
+.stats strong{font-size:30px}
+.stats{margin:23px 0}
+.guide p{margin-top:15px;gap:10px}
+h2{font-size:19px}
+h1{font-size:25px}
+.privacy{font-size:12px;margin:18px 0}
+.controls{padding:14px 19px}
+#hint{margin-top:14px;padding:11px}
+#training>.row{margin-bottom:12px}
+progress{margin-top:7px}
+}
+@media(max-width:570px){
+.hero{background-size:345px auto;background-position:calc(100% + 68px) 0}
+.hero:before{background:linear-gradient(0deg,#fff0dc 39%,transparent 48%),linear-gradient(90deg,#fff0dc 21%,transparent 62%)}
+.copy{padding:24px 18px 18px}
+.copy h1{font-size:clamp(29px,8.6vw,38px);width:4.1em;line-height:1.23;margin:14px 0}
+.copy p span{display:none}
+.copy p{font-size:14px;margin-top:39px}
+.eyebrow{font-size:10px;letter-spacing:.75px}
+article{padding:18px 16px}
+.goal{padding:6px 12px;font-size:14px}
+.filters{gap:5px}
+.filters>*{padding:8px;font-size:14px}
+.filters button{flex-shrink:0}
+#date{width:43%}
+}
+@media(max-width:380px){
+.brand{font-size:21px}
+nav a{padding:10px}
+.hero{background-size:290px auto}
+.copy p{font-size:13px}
+.actions button{font-size:14px}
+.stats strong{font-size:25px}
+small{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:540px){
+body.running header{display:none}
+.running .wrap{max-width:none;width:96%;padding-top:8px}
+.live{grid-template-columns:1.5fr 1fr}
+.frame{height:calc(100dvh - 65px);aspect-ratio:auto}
+#amount{font-size:46px}
+#timer{font-size:21px}
+.controls{padding:12px}
+#hint,.controls .actions{margin-top:10px}
+.controls button{min-height:43px}
+}
+.quick,.ballSetting{display:flex;align-items:center;gap:14px}
+.quick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 12px;margin-top:16px;color:var(--muted);font-size:14px}
+.quick button{color:var(--ink);min-height:44px;flex:none}
+.ballSetting{margin-top:12px;justify-content:space-between;color:var(--muted);font-size:14px}
+.ballSetting select{padding-block:6px;min-height:40px}
+#trackStatus{position:absolute;right:12px;top:14px;font-size:14px;line-height:20px;color:white;background:#15233ace;padding:5px 10px;border-radius:10px}
+#trackStatus[data-ok="1"]{color:#beffcb;background:#0b413fe0}
+#amount.flash{color:#008064}
+#cover{z-index:2}
+.controls .actions{margin-top:14px}
+@media(max-width:420px){.quick{gap:10px;padding:7px;font-size:13px}.quick button{padding:9px}.copy p{font-size:13px}}
+@media(orientation:landscape) and (max-height:540px){
+  .ballSetting,.controls .actions,#hint{margin-top:7px}
+  #hint{padding:6px 9px;font-size:14px}
+  .ballSetting select{min-height:34px}
+}
+
+    #startup{margin:0 0 16px;padding:12px;border-radius:12px;background:#fff1e6;line-height:1.6}
+    #startup a{font-weight:bold;text-decoration:underline}
+    #startup[hidden]{display:none}
+    .privacy{font-size:14px}
+    .copy p,.guide p{font-size:16px}
+    @media(max-width:570px){.copy p{font-size:14px}.guide p{font-size:15px}}
+    select{appearance:none;padding-right:30px;background:linear-gradient(45deg,transparent 50%,#344359 50%) right 15px center/6px 6px no-repeat,linear-gradient(135deg,#344359 50%,transparent 50%) right 9px center/6px 6px no-repeat}
+    
+    #cacheLine{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.55;color:#53657c;margin:12px 5px 0}
+    #cacheLine::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fa7a37}
+    #cacheLine[data-ready]::before{background:#19835c}
+    #cacheLine button{font-size:13px;min-height:36px;padding:5px 12px;flex:none}
+    </style>
+<link rel="icon" href="./volley.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="#home"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#f65c23"/><g stroke="white" stroke-width="2.2"><path id="seam" d="M20 20Q12 8 22 1M26 17Q21 8 29 4"/><use href="#seam" transform="rotate(120 20 20)"/><use href="#seam" transform="rotate(240 20 20)"/></g></svg>Volley</a>
+ <nav><a href="#home" data-i="home">训练</a><a href="#history" data-i="history">记录</a><a href="#settings" data-i="gear">设置</a></nav>
+</div></header>
+<main class="wrap">
+<div id="startup" role="alert">若按钮无响应，请用 Safari 或 Chrome 打开并允许 JavaScript。<a href="./?reload=1">重新载入</a></div>
+<div id="pending" hidden><span></span><button id="sync">重新同步</button></div>
+<section id="home">
+ <div class="hero">
+  <div class="copy">
+   <div class="eyebrow"><b></b> VOLLEY · 球轨迹识别</div>
+   <h1>排球垫球计数器</h1>
+   <p><span>正面或侧面，自垫或对墙。<br></span>球离臂、回到前臂并再次弹起，记 1 次。</p>
+   <div class="actions"><button class="primary" data-i="camera" id="prepare" disabled>开始训练</button><button class="light" id="demo" disabled data-i="play">体验演示</button></div>
+  </div>
+ </div>
+ <div class="quick"><button id="importVideo" data-i="play">视频计数</button><span>选取本机训练视频，视频不会上传</span></div>
+ <input type="file" id="clip" accept="video/*" hidden>
+ <div id="cacheLine"><span id="cacheInfo" role="status">正在检查离线资源…</span>
+    <button id="cacheAgain" hidden>重试</button></div>
+    <div class="dashboard">
+  <article><div class="row"><h2 data-i="chart">今日训练</h2><a href="#history">全部记录</a></div>
+   <div class="stats" id="today"></div>
+   <div class="goal"><span data-i="target">单组目标 <strong id="target"></strong></span><a href="#settings">调整目标</a></div>
+  </article>
+  <article class="guide"><h2 data-i="bulb">训练前准备</h2>
+   <p data-i="phone">固定机位，让球、前臂和脚同时入镜</p>
+   <p data-i="focus">自垫留出头顶空间，对墙时侧拍整条球路</p>
+   <p data-i="person">第一拍起球，下一拍起计。落地后重新起球</p>
+  </article>
+ </div>
+ <p class="privacy" data-i="lock">画面仅在本机处理，记录保存在当前浏览器</p>
+</section>
+<section id="training" hidden>
+ <div class="row"><h2 id="mode">垫球训练</h2><small id="connection"></small></div>
+ <div class="live">
+  <div class="frame">
+   <video playsinline muted autoplay></video><canvas id="overlay" width="640" height="480"></canvas>
+   <span id="badge"></span><span id="trackStatus"></span><div id="cover" hidden></div>
+  </div>
+  <div class="controls">
+   <div class="row"><span id="amount">0</span><div><strong id="timer">00:00</strong><small>训练时长</small></div></div>
+   <progress max="20" value="0"></progress>
+   <div class="row"><small id="progressText"></small><small id="fps"></small></div>
+   <p id="hint" role="status"></p>
+   <label class="ballSetting">球面主色<select id="ballColor" aria-label="球面主色"><option value="auto">自动识别</option><option value="yellow">黄色 / 黄蓝</option><option value="white">白色为主</option><option value="color">红色 / 蓝色</option></select></label>
+   <div class="actions"><button class="primary" id="toggle">开始计数</button><button id="finish">结束</button></div>
+  </div>
+ </div>
+</section>
+<section id="result" hidden class="narrow">
+ <article>
+  <div class="row"><h2 id="resultTitle"></h2><span id="tag"></span></div>
+  <div class="stats" id="summary"></div><p id="review"></p>
+  <label for="note">训练备注</label><textarea id="note" maxlength="200" placeholder="记录今天的手感或训练条件（选填）"></textarea>
+  <div id="recordInfo"></div>
+  <div class="actions"><button class="primary" id="save">保存记录</button><button id="again">再练一组</button></div>
+  <button id="remove" hidden>删除这条记录</button>
+ </article>
+ <a class="return" href="#history">查看训练记录</a>
+</section>
+<section id="history" hidden>
+ <div class="row"><h1>训练记录</h1><button data-i="download" id="export">导出 CSV</button></div>
+ <div class="filters"><select id="type" aria-label="记录类型"><option value="all">全部记录</option><option value="live">正式训练</option><option value="demo">模拟演示</option></select>
+ <input type="date" id="date" aria-label="训练日期"><button id="clear">重置</button></div>
+ <article id="list"></article>
+</section>
+<section id="settings" hidden class="narrow">
+ <h1>训练设置</h1>
+ <article><form id="form">
+  <label class="row">摄像头<select id="facing"><option value="environment">后置摄像头</option><option value="user">前置摄像头</option></select></label>
+  <label class="row">单组目标（次）<input id="goal" type="number" required min="1" max="999" inputmode="numeric"></label>
+  <label class="row">显示骨骼线<input type="checkbox" id="bones"></label>
+  <label class="row">开始前倒计时<select id="delay"><option value="0">关闭</option><option value="3">3 秒</option><option value="5">5 秒</option><option value="10">10 秒</option></select></label>
+  <small>达到目标后仍会继续计数，点击「结束」查看本组成绩。</small>
+  <button class="primary">保存设置</button>
+ </form></article>
+ <p class="privacy">设置保存在当前浏览器。球圈需跟随球移动，若跟错目标，请在训练页选择球面主色。单个镜头根据球路与前臂位置估算接触。</p>
+</section>
+</main>
+<div role="status" id="toast" hidden></div>
+<script>
+(()=>{'use strict';
+const paths={
+ home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',
+ history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2',
+ gear:'M10 3h4l1 2 2 1 2-.3 2 3.5-1.6 2v2l1.6 2-2 3.5-2-.4-2 1-1 2h-4l-1-2-2-1-2 .4-2-3.5 1.6-2v-2L3 9l2-3.5 2 .4 2-1z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ camera:'M3 6h12v12H3zM15 10l6-4v12l-6-4z',
+ play:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8l6 4-6 4z',
+ chart:'M4 20v-7M11 20V4M18 20V9',
+ target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 12l9-9',
+ bulb:'M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8zM10 21h4M12 17v-6',
+ phone:'M2 6h20v12H2zM18 11v2',
+ focus:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'
+}
+for(const el of document.querySelectorAll('[data-i]')){
+  el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[el.dataset.i]+'"/></svg>')
+}
+
+function read(key,fallback) {
+  try {return JSON.parse(localStorage.getItem(key))??fallback}
+  catch {return fallback}
+}
+
+function write(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value))
+    return true
+  } catch {return false}
+}
+
+const pad=n=>String(n).padStart(2,'0')
+function clock(s) {
+  return pad(Math.floor(s/60))+':'+pad(s%60)
+}
+function day(iso) {
+  const d=new Date(iso)
+  return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
+}
+function dateTime(iso) {
+  const d=new Date(iso)
+  return day(iso)+' '+pad(d.getHours())+':'+pad(d.getMinutes())
+}
+
+function exportCsv(records) {
+  const rows=records.map(r=>[dateTime(r.created_at),r.demo?'模拟演示':'正式训练',r.count,r.duration,
+    r.frequency,r.goal,r.note])
+  rows.unshift(['训练时间','模式','次数','时长（秒）','每分钟次数','目标','备注'])
+  const cell=value=>{
+    const text=String(value)
+    const safe=/^\s*[=+@-]/.test(text)?"'"+text:text
+    return '"'+safe.replaceAll('"','""')+'"'
+  }
+  const csv=rows.map(row=>row.map(cell).join(',')).join('\r\n')
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}))
+  a.download='垫球记录-'+day(Date.now())+'.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+
+async function api(path='',method='GET',data) {
+  const key='volley-sessions-v1'
+  const rows=read(key,[])
+  const save=items=>{
+    if(!write(key,items)){
+      const err=Error('浏览器无法保存记录。请允许网站使用本机存储，或释放空间后重试。')
+      err.status=400
+      throw err
+    }
+  }
+  if(method==='POST'){
+    const existing=rows.find(row=>row.id===data.client_id)
+    if(existing) return existing
+    const row={...data,id:data.client_id,frequency:Number((data.count*60/data.duration).toFixed(2))}
+    save([row,...rows])
+    return row
+  }
+  if(!path) return rows
+  const id=path.slice(1)
+  const item=rows.find(row=>row.id===id)
+  if(!item) throw Error('记录不存在')
+  if(method==='DELETE') save(rows.filter(row=>row.id!==id))
+  return item
+}
+
+const {Counter,player}=(()=>{
+// 屏幕坐标向下为正。长度按肩髋距离 L 归一化，时间单位为毫秒。
+const defaults = {
+  minPeriod:270, maxPeriod:3000, lost:320, held:350, window:230,
+  minTurn:.23, separation:.58, minFlight:.43
+}
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+
+function segment(p,a,b) {
+  const dx=b.x-a.x,dy=b.y-a.y
+  // 允许腕端延伸至掌根，兼容手腕关键点被球遮挡时的偏移。
+  const u=Math.min(1.33,Math.max(.12,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy+1e-6)))
+  return Math.hypot(p.x-a.x-u*dx,p.y-a.y-u*dy)
+}
+
+function player(poses,w,h) {
+  if(poses.length!==1) return null
+  const p=poses[0].map(v=>v && ({x:v.x*w,y:v.y*h,vis:v.visibility??1}))
+  const seen=(i,cut=.33)=>p[i] && p[i].vis>=cut && p[i].x>=0 && p[i].x<=w && p[i].y>=0 && p[i].y<=h
+  const sides=[0,1].filter(j=>seen(11+j) && seen(23+j,.25))
+  if(!sides.length) return null
+  const mid=i=>({x:sides.reduce((s,j)=>s+p[i+j].x,0)/sides.length,
+                 y:sides.reduce((s,j)=>s+p[i+j].y,0)/sides.length})
+  const shoulder=mid(11),hip=mid(23)
+  const scale=distance(shoulder,hip)
+  if(scale<h*.052 || scale>h*.72) return null
+  const arms=[]
+  for(const j of [0,1]){
+    if(seen(13+j,.27) && seen(15+j,.24)){
+      const a=p[13+j],b=p[15+j]
+      if(distance(a,b)<1.23*scale) arms.push([a,b])
+    }
+  }
+  const feet=[27,28,29,30,31,32].filter(i=>seen(i,.35)).map(i=>p[i].y)
+  const floor=feet.length?Math.max(...feet):Math.min(h,hip.y+scale*1.62)
+  const inTorso=(x,y)=>y>shoulder.y-.35*scale && y<hip.y+.17*scale &&
+    Math.abs(x-(hip.x+shoulder.x)/2)<.31*scale
+  return {scale,shoulder,hip,arms,floor,inTorso}
+}
+
+function armGap(ball,body) {
+  return Math.min(...body.arms.map(pair=>segment(ball,...pair)))/body.scale
+}
+
+class Counter {
+  constructor(options={}) {
+    this.cfg={...defaults,...options}
+    this.count=0
+    this.reset()
+  }
+  reset(message='等待球和前臂入镜') {
+    this.points=[]
+    this.phase='WAIT'
+    this.departedAt=null
+    this.lastHit=null
+    this.lastBall=null
+    this.nearSince=null
+    this.hint=message
+    this.flash=0
+  }
+  reject(message) {this.reset(message)}
+  update(body,ball,ms) {
+    const c=this.cfg
+    if(this.lastBall && ms<=this.lastBall.ms) return
+    if(this.lastBall && ms-this.lastBall.ms>c.lost) this.reset()
+    if(!body || !ball) {
+      this.hint=!body?'请让上身和一侧前臂入镜':'正在找球，请让球路完整入镜'
+      return
+    }
+    const L=body.scale
+    if(this.lastHit && ms-this.lastHit.ms>c.maxPeriod) this.reset()
+    if(ball.y+ball.r>=body.floor-.055*L || ball.y>body.hip.y+1.14*L) {
+      this.reset('球已落低，重新起球后继续')
+      return
+    }
+    const gap=armGap(ball,body)
+    const point={...ball,ms,gap,L,body}
+    if(this.lastBall){
+      const jump=distance(point,this.lastBall)/L
+      if(jump>.7+.021*(ms-this.lastBall.ms)) this.reset()
+      else if(this.lastBall.color!==ball.color && jump>.6) this.reset()
+    }
+    this.lastBall=point
+    this.points.push(point)
+    while(this.points[0].ms<ms-c.window*2) this.points.shift()
+    if(gap<.43) {
+      if(this.nearSince===null) this.nearSince=ms
+      if(ms-this.nearSince>c.held) {
+        this.reset('持球中，等待重新起球')
+        return
+      }
+    } else this.nearSince=null
+
+    // 上一次触臂之后，球必须真正离开前臂，不能靠手臂在球下移动刷次数。
+    this.checkFlight(point)
+
+    // 在短窗口内寻找折返点，分别检查折返前后的实测球位。
+    // 自垫以竖直反向为主，对墙则允许水平转向，墙边折返不在前臂附近。
+    const hit=this.findHit(point)
+    if(hit) {
+      const valid=this.phase==='FLIGHT' && this.departedAt<hit.ms && hit.ms-this.lastHit.ms>=c.minPeriod
+      if(valid) {
+        this.count++
+        this.flash=ms+240
+      }
+      this.lastHit=hit
+      this.phase='HIT'
+      this.departedAt=null
+      this.nearSince=null
+      this.points=this.points.filter(p=>p.ms>=hit.ms)
+      this.checkFlight(point)
+    }
+    this.hint=ms<this.flash?'完成一轮 +1':
+      !body.arms.length?'球已找到，请露出一侧前臂':
+      this.phase==='FLIGHT'?'球在空中，等待回到前臂':
+      this.phase==='HIT'?'已触臂，等待球离开':'已找到球，等待首次触臂'
+  }
+  checkFlight(point) {
+    if(this.phase!=='HIT' || !Number.isFinite(point.gap) ||
+       point.gap<this.cfg.separation || point.color!==this.lastHit.color) return
+    if(distance(this.lastHit,point)>=point.L*this.cfg.minFlight){
+      this.departedAt=point.ms
+      this.phase='FLIGHT'
+    }
+  }
+  findHit(end) {
+    const {window,minTurn,minPeriod}=this.cfg
+    if(this.points.length<3) return null
+    for(let i=this.points.length-2;i>0;i--){
+      const v=this.points[i],L=v.L
+      if(end.ms-v.ms>window) break
+      if(this.lastHit && v.ms-this.lastHit.ms<minPeriod) continue
+      const dx=(end.x-v.x)/L,dy=(end.y-v.y)/L
+      const out=Math.hypot(dx,dy)
+      if(out<minTurn || dy>.13) continue
+      // 姿态网络对快速动作有滞后，允许相邻帧中可见的前臂验证同一落点。
+      let gap=v.gap
+      for(let j=i+1;j<this.points.length && this.points[j].ms-v.ms<=115;j++)
+        gap=Math.min(gap,armGap(v,this.points[j].body))
+      const speed=out/Math.max(.02,(end.ms-v.ms)/1000)
+      const margin=Math.min(.72,.29+v.r/L*1.35+Math.min(.15,speed*.022))
+      if(gap>margin || v.y>v.body.floor-.36*L) continue
+      for(let j=i-1;j>=0;j--){
+        const a=this.points[j]
+        if(v.ms-a.ms>window) break
+        const ax=(a.x-v.x)/L,ay=(a.y-v.y)/L
+        const incoming=Math.hypot(ax,ay)
+        if(incoming<minTurn || ay>.13) continue
+        const vertical=ay<-.20 && dy<-.20
+        const horizontal=ax*dx>.083 && Math.abs(dx)>.22 && Math.abs(ax)>.22
+        const turns=(ax*dx+ay*dy)>.12*incoming*out
+        if(!(vertical || horizontal) || !turns) continue
+        if(v.color!==a.color || v.color!==end.color) continue
+        if(Math.max(a.gap,end.gap)<.46) continue
+        // 必须是局部极值，避免在接近过程或远离过程中提前认定接触。
+        const mid=this.points.slice(j+1)
+        if(horizontal && mid.some(m=>(m.x-v.x)*Math.sign(dx)<-.095*L)) continue
+        if(!horizontal && mid.some(m=>m.y>v.y+.09*L)) continue
+        return v
+      }
+    }
+    return null
+  }
+}
+
+return {Counter,player}
+})();
+
+const {BallTracker,markBall}=(()=>{
+// 在等比缩小的原始帧上找球，输入和输出均使用图像像素。
+// 跟踪用的画布不包含骨骼、计数器或我们绘制的球圈。
+class BallTracker {
+  constructor(color='auto') {
+    this.color=color
+    this.reset()
+  }
+  reset() {
+    this.previous=null
+    this.last=null
+    this.vx=this.vy=0
+  }
+  detect(frame,body,ms) {
+    const {width:w,height:h,data}=frame, n=w*h
+    if (!this.classes || this.w!==w || this.h!==h) {
+      this.reset()
+      this.w=w; this.h=h
+      this.classes=new Uint8Array(n)
+      this.queue=new Int32Array(n)
+    }
+    const mask=this.classes, queue=this.queue
+    const prev=this.previous
+    this.previous=data
+    if(!body) { this.last=null; return null }
+    const L=body.scale
+    const mode=this.color
+    // 黄色球面、白色球面和彩色拼块分别成团，避免把人和球粘在一起。
+    for(let i=0,j=0;i<n;i++,j+=4) {
+      const r=data[j],g=data[j+1],b=data[j+2]
+      let c=0
+      if (r>110 && g>80 && g>r*.59 && g<r*1.04 && b<g*.61 && r-b>68) c=1
+      else if (r>155 && g>155 && b>150 && Math.max(r,g,b)-Math.min(r,g,b)<48) c=2
+      else if ((r>113 && g<r*.60 && b<r*.72) || (b>112 && b>r*1.63 && b>g*1.26)) c=3
+      mask[i]=(mode==='auto' || (mode==='yellow' && c===1) ||
+               (mode==='white' && c===2) || (mode==='color' && c===3))?c:0
+    }
+    const age=this.last?ms-this.last.ms:Infinity
+    const recent=age<260?this.last:null
+    const minPixels=Math.max(9,L*L*.009)
+    let top=null, best=0
+    for(let i=0;i<n;i++){
+      const c=mask[i]
+      if(!c) continue
+      let left=w,right=0,up=h,down=0,changed=0,end=1,bright=0
+      queue[0]=i
+      mask[i]=0
+      for(let k=0;k<end;k++){
+        const idx=queue[k], y=(idx/w)|0, x=idx-y*w, j=idx*4
+        if(c===1 && data[j+1]-data[j+2]>90) bright++
+        if(x<left) left=x
+        if(x>right) right=x
+        if(y<up) up=y
+        if(y>down) down=y
+        if(prev && (Math.abs(data[j]-prev[j])+Math.abs(data[j+1]-prev[j+1])+
+          Math.abs(data[j+2]-prev[j+2])>66)) changed++
+        // 八邻域连通分量
+        for(let ny=Math.max(y-1,0);ny<=Math.min(y+1,h-1);ny++){
+          const stop=ny*w+Math.min(w-1,x+1)
+          for(let p=ny*w+Math.max(x-1,0);p<=stop;p++){
+            if(mask[p]===c){mask[p]=0;queue[end++]=p}
+          }
+        }
+      }
+      if(end<minPixels) continue
+      const width=right-left+1,height=down-up+1
+      const major=Math.max(width,height),minor=Math.min(width,height)
+      const shape=minor/major,fill=end/(width*height)
+      if(major>L*.97 || minor<L*.10 || shape<.37 || fill<.23) continue
+      const x=(left+right)/2,y=(up+down)/2
+      const r=(width+height)*.25
+      const size=r/L
+      if(size<.075 || size>.42) continue
+      const speed=changed/end
+      const delta=recent?Math.hypot(x-recent.x,y-recent.y)/L:0
+      if(recent && delta>.72+age*.021 && (c!==1 || (recent.color===1 && recent.moving))) continue
+      if(recent && recent.color!==c && (recent.color===1 || (c!==1 && delta>.56))) continue
+      // 非黄色模式要排除白墙、衣服、鞋和大面积背景。
+      if(c!==1) {
+        if((!recent || delta>.35) && speed<.22) continue
+        if(shape<.51 || fill<.34 || size<.10) continue
+        if(body.inTorso(x,y) && (!recent || delta>.55)) continue
+      }
+      if(c===1 && (speed<.06 && prev && !recent || bright<3 && mode==='auto' && !recent)) continue
+      if(recent && delta<.13 && !recent.moving && speed<.05 && ms-recent.since>165) continue
+      let score=shape+Math.min(fill,.82)+speed*1.25-Math.abs(size-.205)*5
+      if(c===1) score+=1.8+bright/end*2
+      if(recent) {
+        const prediction=Math.hypot(x-recent.x-this.vx*age,y-recent.y-this.vy*age)/L
+        score+=.85*Math.max(0,1-prediction)+(recent.color===c ? .65 : 0)
+        score-=Math.min(delta,.9)*.45
+      }
+      if(score>best) {
+        best=score
+        top={x,y,r,color:c,ms,moving:recent && delta>.13,since:recent && delta<.13?recent.since:ms}
+      }
+    }
+    if(!top) return null
+    this.vx=recent && age>0?(top.x-recent.x)/age:0
+    this.vy=recent && age>0?(top.y-recent.y)/age:0
+    this.last=top
+    return top
+  }
+}
+
+function markBall(ctx,points,ball) {
+  if(!ball) return
+  const thickness=Math.max(2,ctx.canvas.height/220)
+  ctx.save()
+  ctx.lineCap='round'
+  ctx.strokeStyle='#ffe85b'
+  ctx.lineWidth=thickness
+  for(let i=1;i<points.length;i++){
+    const a=points[i-1], b=points[i]
+    ctx.globalAlpha=.7*i/points.length
+    ctx.beginPath()
+    ctx.moveTo(a.x,a.y)
+    ctx.lineTo(b.x,b.y)
+    ctx.stroke()
+  }
+  ctx.globalAlpha=1
+  ctx.beginPath()
+  ctx.arc(ball.x,ball.y,ball.r+thickness*1.7,0,Math.PI*2)
+  ctx.strokeStyle='#13263f'
+  ctx.lineWidth=thickness*1.9
+  ctx.stroke()
+  ctx.strokeStyle='#fff35d'
+  ctx.lineWidth=thickness
+  ctx.stroke()
+  ctx.restore()
+}
+
+return {BallTracker,markBall}
+})();
+
+const {camera,dark}=(()=>{
+async function camera(facingMode) {
+  if (!window.isSecureContext) throw Error('手机摄像头需要 HTTPS，请使用安全地址打开。')
+  if (!navigator.mediaDevices?.getUserMedia) throw Error('浏览器不支持摄像头，请用 Safari 或 Chrome 打开。')
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:facingMode},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}},audio:false
+    })
+  } catch(e) {
+    const hints={
+      NotAllowedError:'未获摄像头权限。iPhone 请点右下角指南针，用 Safari 打开，再到网站设置中允许摄像头。',
+      NotFoundError:'未找到摄像头，请连接设备或使用演示模式。',
+      NotReadableError:'摄像头可能正被占用，请关闭其他相机应用后重试。'
+    }
+    throw Error(hints[e.name]||'摄像头无法打开，请检查权限后重试。')
+  }
+}
+
+const tiny=document.createElement('canvas')
+tiny.width=16
+tiny.height=12
+const probe=tiny.getContext('2d',{willReadFrequently:true})
+function dark(video) {
+  probe.drawImage(video,0,0,16,12)
+  const data=probe.getImageData(0,0,16,12).data
+  let sum=0
+  for (let k=0;k<data.length;k+=4) sum+=data[k]+data[k+1]+data[k+2]
+  return sum/(16*12*3)<33
+}
+
+return {camera,dark}
+})();
+
+const {loadPose,sample,draw}=(()=>{
+let model
+let pendingModel
+async function preparePose(report) {
+    const base=new URL('./static/vendor/',document.baseURI).href
+    report('摄像头已打开，正在加载识别程序…')
+    const {PoseLandmarker,FilesetResolver}=await import('./static/vendor/vision_bundle.js')
+    const files=await FilesetResolver.forVisionTasks(base+'wasm')
+    report('正在下载姿态模型，首次打开需要一点时间…')
+    const response=await fetch(base+'pose_landmarker_lite.task')
+    if(!response.ok) throw new Error('模型下载失败')
+    const bytes=new Uint8Array(await response.arrayBuffer())
+    if(bytes.length!==5777746) throw new Error('模型文件未完整加载')
+    report('模型已下载，正在启动识别引擎…')
+    return PoseLandmarker.createFromOptions(files,{
+      baseOptions:{modelAssetBuffer:bytes,delegate:'CPU'},
+      runningMode:'VIDEO',numPoses:2,
+      minPoseDetectionConfidence:.5,minTrackingConfidence:.5
+    })
+}
+
+async function loadPose(report=()=>{}) {
+  if (model) return model
+  if (!pendingModel) pendingModel=preparePose(report).finally(()=>{pendingModel=null})
+  model=await pendingModel
+  return model
+}
+
+const links=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[24,26],[25,27],[26,28]]
+function draw(ctx,p,body=false) {
+  const {width:w,height:h}=ctx.canvas
+  const pos=i=>[p[i].x*w,p[i].y*h]
+  const seen=i=>p[i] && (p[i].visibility??1)>.45
+  ctx.lineCap='round'
+  ctx.lineJoin='round'
+  if (body) {
+    ctx.fillStyle='#ffbc87'
+    ctx.beginPath()
+    ctx.arc(...pos(0),h*.062,0,Math.PI*2)
+    ctx.fill()
+    ctx.fillStyle='#2c65e8'
+    ctx.beginPath()
+    for (const i of [11,12,24,23]) ctx.lineTo(...pos(i))
+    ctx.fill()
+  }
+  for (const [a,b] of links) {
+    if (!seen(a)||!seen(b)) continue
+    ctx.lineWidth=h*(body?.048:.007)
+    ctx.strokeStyle=body?(a>=23?'#526894':'#ffbc87'):(a<15 && b>=13 && b<=16?'#ff922f':'#6ef7db')
+    ctx.beginPath()
+    ctx.moveTo(...pos(a))
+    ctx.lineTo(...pos(b))
+    ctx.stroke()
+  }
+  if (!body) for(const i of new Set(links.flat())) {
+    if (!seen(i)) continue
+    ctx.beginPath()
+    ctx.arc(...pos(i),h*.011,0,Math.PI*2)
+    ctx.fillStyle='#fff'
+    ctx.fill()
+    ctx.lineWidth=1.5
+    ctx.strokeStyle='#234277'
+    ctx.stroke()
+  }
+}
+
+// 演示只模拟输入点，计数、暂停、保存和查询都走正式流程。
+function sample(ms) {
+  const p=[]
+  const t=(ms-550)*Math.PI*2/1000
+  const bend=(1+Math.cos(t))/2
+  const y=.236+.021*bend
+  p[0]={x:.5,y:y-.104}
+  for (const j of [0,1]) {
+    const point=(i,d,h)=>p[i+j]={x:.5+(j?d:-d),y:h,visibility:1}
+    point(11,.088,y)
+    point(13,.059,y+.116+.021*bend)
+    point(15,.018,y+.205+.054*bend)
+    point(23,.064,y+.27)
+    point(25,.113+.027*bend,.708+.028*bend)
+    point(27,.152,.935)
+  }
+  return p
+}
+
+return {loadPose,sample,draw}
+})();
+
+const {openTraining,closeTraining}=(()=>{
+
+
+
+
+
+const $=id=>document.getElementById(id)
+const video=document.querySelector('video'),canvas=$('overlay'),ctx=canvas.getContext('2d')
+const bar=document.querySelector('progress')
+let prefs,demo,done,model,stream,counter,runId=0,state='idle'
+let elapsed,start,countdown,request,lastFrame,lastVideo,probeAt,dim,frameCount,fpsAt,stamp
+const input=document.createElement('canvas')
+const pixels=input.getContext('2d',{willReadFrequently:true})
+let fileURL,tracker,trail,prevBody,bodyTime
+function clearRally(){
+  trail=[]
+  prevBody=null
+  bodyTime=-Infinity
+  tracker.reset()
+  counter.reset()
+}
+$('ballColor').onchange=()=>{
+  tracker.color=$('ballColor').value
+  try { localStorage.setItem('ball-color',tracker.color) } catch {}
+  clearRally()
+  $('hint').textContent='球色已更新，等待重新起球'
+}
+
+function stateTo(next,message='') {
+  state=next
+  $('toggle').disabled=['loading','delay'].includes(state)
+  $('toggle').textContent={loading:'准备中',ready:'开始计数',delay:'倒计时',active:'暂停',paused:'继续训练',error:'重试'}[state]
+  $('finish').textContent=stamp?'结束':'返回'
+  $('cover').hidden=!['paused','delay','error'].includes(state)
+  $('cover').textContent={paused:'已暂停',delay:prefs.delay,error:'无法预览'}[state]||''
+  $('hint').textContent=message
+  $('badge').textContent=demo?'模拟演示':({paused:'已暂停',active:'计数中'}[state]||(fileURL?'视频预览':'相机预览'))
+  if(state!=='active') $('trackStatus').hidden=true
+}
+function time(now) {
+  if(fileURL) return Math.max(0,video.currentTime*1000)
+  return elapsed+(state==='active'?Math.max(0,now-start):0)
+}
+function refresh(ms) {
+  $('timer').textContent=String(Math.floor(ms/60000)).padStart(2,'0')+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')
+  $('amount').textContent=counter.count
+  $('amount').classList.toggle('flash',counter.flash>ms)
+  bar.value=counter.count
+  $('progressText').textContent=(counter.count>=prefs.goal?'已达目标 · ':'')+'目标 '+prefs.goal+' 次'
+}
+
+function release() {
+  ++runId
+  cancelAnimationFrame(request)
+  video.pause()
+  stream?.getTracks().forEach(t=>{t.onended=null;t.onmute=null;t.stop()})
+  stream=null
+  if(video.srcObject) video.srcObject=null
+}
+function closeTraining() {
+  release()
+  if(fileURL){
+    video.onended=null
+    video.onerror=video.onloadedmetadata=null
+    video.removeAttribute('src')
+    video.load()
+    URL.revokeObjectURL(fileURL)
+    fileURL=null
+  }
+  state='idle'
+}
+
+function pause(message='已暂停，继续时请重新做好准备') {
+  if (state==='active') elapsed=time(performance.now())
+  clearRally()
+  release()
+  stateTo('paused',message)
+  refresh(elapsed)
+}
+
+async function prepare(resume=false) {
+  release()
+  const id=runId
+  stateTo('loading',demo?'正在准备演示':fileURL?'正在读取本机视频…':'请允许使用摄像头')
+  video.hidden=demo
+  canvas.width=640
+  canvas.height=480
+  canvas.parentElement.classList.remove('mirror')
+  try {
+    if (fileURL) {
+      if(video.src!==fileURL || video.error){
+        video.preload='auto'
+        video.autoplay=false
+        video.muted=true
+        video.playsInline=true
+        await new Promise((resolve,reject)=>{
+          const timer=setTimeout(()=>fail(),15000)
+          function fail(){clearTimeout(timer);reject(Error('无法读取这段视频，请换用本机可播放的 MP4 文件。'))}
+          video.onloadedmetadata=()=>{clearTimeout(timer);resolve()}
+          video.onerror=fail
+          video.src=fileURL
+          video.load()
+        })
+        video.onerror=()=>{if(fileURL) pause('视频播放中断，请检查文件。')}
+        video.onended=()=>{if(state==='active')finish()}
+      }
+    } else if (!demo) {
+      const source=await camera(prefs.facing)
+      if (id!==runId) return source.getTracks().forEach(t=>t.stop())
+      stream=source
+      const track=stream.getVideoTracks()[0]
+      track.onended=()=>pause('摄像头已中断，请检查占用后继续')
+      track.onmute=()=>{setTimeout(()=>{
+        if(id===runId && track.muted) pause('摄像头已暂停，请重新连接')
+      },1600)}
+      video.muted=true
+      video.playsInline=true
+      video.srcObject=source
+      await video.play()
+      if(id!==runId) return
+      const side=track.getSettings?.().facingMode||prefs.facing
+      canvas.parentElement.classList.toggle('mirror',side==='user')
+    }
+    if(!demo) {
+      if(id!==runId) return
+      $('hint').textContent='正在加载本地姿态模型…'
+      let deadline
+      try {
+        model=await Promise.race([
+          loadPose(text=>{if(id===runId) $('hint').textContent=fileURL?text.replace('摄像头已打开','视频已打开'):text}),
+          new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('模型加载超时')),90000)})
+        ])
+      } finally { clearTimeout(deadline) }
+      if (id!==runId) return
+    }
+    lastFrame=probeAt=frameCount=0
+    lastVideo=-1
+    dim=false
+    fpsAt=performance.now()
+    stateTo('ready',demo?'模拟球路与姿态，点击开始计数':fileURL?'视频已就绪，点击开始计数':'请站到画面中央')
+    if (resume) begin()
+    request=requestAnimationFrame(loop)
+  } catch(e) {
+    if (id!==runId) return
+    const info=stream?((e.message.startsWith('模型')?e.message:'识别程序加载失败')+'。请检查网络，再点重试。若仍失败，请用 Safari 或 Chrome 重新打开。'):e.message
+    release()
+    stateTo('error',info)
+  }
+}
+
+function begin() {
+  if(fileURL){
+    const id=runId
+    video.playbackRate=.8
+    video.play().catch(()=>{if(id===runId)pause('请点继续播放视频')})
+  }
+  countdown=performance.now()+(fileURL?0:prefs.delay*1000)
+  stateTo('delay','请就位，倒计时结束后开始计数')
+}
+
+function analyse(ms,now) {
+  let poses,ball,body
+  if(demo) {
+    poses=[sample(ms)]
+    body=player(poses,canvas.width,canvas.height)
+    // 固定机位的模拟自垫。第一次反弹只建立起点。
+    const u=((ms+450)%1000)/1000
+    const wrist=poses[0][15]
+    ball={x:canvas.width*.5,y:(wrist.y-.042-.305*4*u*(1-u))*canvas.height,r:21,color:1}
+  } else {
+    lastVideo=video.currentTime
+    const shrink=Math.min(1,480/Math.max(video.videoWidth,video.videoHeight))
+    const w=Math.round(video.videoWidth*shrink),h=Math.round(video.videoHeight*shrink)
+    if(!w || !h) return
+    if(input.width!==w||input.height!==h||canvas.width!==w||canvas.height!==h){
+      input.width=canvas.width=w
+      input.height=canvas.height=h
+      clearRally()
+    }
+    pixels.drawImage(video,0,0,w,h)
+    if(now-probeAt>600) {dim=dark(input);probeAt=now}
+    poses=model.detectForVideo(input,performance.now()).landmarks
+    body=player(poses,w,h)
+    // 短暂丢失手腕可沿用上一帧的姿态，但绝不补造球的位置。
+    if(body?.arms.length){prevBody=body;bodyTime=now}
+    else if(poses.length<2 && now-bodyTime<125) body=prevBody
+    ball=tracker.detect(pixels.getImageData(0,0,w,h),body,now)
+  }
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  if(demo) draw(ctx,poses[0],true)
+  if(prefs.bones) poses.forEach(p=>draw(ctx,p))
+  if(ball) {
+    if(demo) {
+      ctx.fillStyle='#ffbd1d'
+      ctx.beginPath()
+      ctx.arc(ball.x,ball.y,ball.r,0,2*Math.PI)
+      ctx.fill()
+      ctx.strokeStyle='#2455a7'
+      ctx.lineWidth=6
+      ctx.beginPath()
+      ctx.arc(ball.x-13,ball.y-11,20,-.3,1.4)
+      ctx.stroke()
+    }
+    trail.push({...ball,at:now})
+  }
+  trail=trail.filter(p=>now-p.at<245)
+  markBall(ctx,trail,ball)
+  $('trackStatus').hidden=false
+  $('trackStatus').dataset.ok=ball?'1':'0'
+  $('trackStatus').textContent=ball?'● 已跟球':'寻找球'
+  if(state==='delay') return
+  if(poses.length>1) counter.reject('请保持画面中只有一人')
+  else if(dim) counter.reject('光线不足，请移到明亮处')
+  else if(state==='active') counter.update(body,ball,ms)
+  else counter.hint=demo?'模拟轨迹，点击开始计数':fileURL?'视频已就绪，点击开始计数':
+    !body?.arms.length?'请让上身和一侧前臂入镜':'点击开始计数，检查球圈是否跟随排球'
+  $('hint').textContent=counter.hint
+}
+
+function loop(now) {
+  if (state==='delay') {
+    $('cover').textContent=Math.ceil((countdown-now)/1000)
+    if(now>=countdown) {
+      start=now
+      if (!stamp) stamp=new Date().toISOString()
+      clearRally()
+      stateTo('active','正在识别动作')
+    }
+  }
+  const ms=time(now)
+  refresh(ms)
+  if(ms>=86400000) return finish()
+  if (now-lastFrame>=32 && (demo || (video.readyState>=2 && video.currentTime!==lastVideo))) {
+    lastFrame=now
+    try {
+      analyse(ms,now)
+      frameCount++
+      if(now-fpsAt>=1000) {
+        $('fps').textContent=demo?'模拟输入':Math.round(frameCount*1000/(now-fpsAt))+' 帧/秒'
+        frameCount=0
+        fpsAt=now
+      }
+    } catch {
+      pause(fileURL?'视频解码或识别中断，请点继续训练':'画面处理异常，请重新连接摄像头')
+      return
+    }
+  }
+  request=requestAnimationFrame(loop)
+}
+function finish(){
+  const duration=Math.min(86400,Math.max(1,Math.round(time(performance.now())/1000)))
+  const device=demo?'模拟输入':fileURL?'本机视频':prefs.facing==='user'?'前置':'后置'
+  closeTraining()
+  done(stamp?{created_at:stamp,duration,count:counter.count,goal:prefs.goal,demo,
+    client_id:uuid(),device}:null)
+}
+
+function uuid() {
+  const bytes=crypto.getRandomValues(new Uint8Array(16))
+  bytes[6]=(bytes[6]&15)|64
+  bytes[8]=(bytes[8]&63)|128
+  return [...bytes].map((v,i)=>([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')).join('')
+}
+$('toggle').onclick=()=>{
+  if (state==='error'||state==='paused') prepare(Boolean(stamp))
+  else if(state==='ready') begin()
+  else if(state==='active') pause()
+}
+$('finish').onclick=finish
+function background(){
+  if(!['idle','paused','error'].includes(state)) pause('切换到后台，训练已暂停')
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden) background()})
+window.addEventListener('pagehide',background)
+
+function openTraining(options,simulated,callback,file=null) {
+  prefs=options
+  demo=simulated
+  fileURL=file?URL.createObjectURL(file):null
+  $('ballColor').closest('label').hidden=demo
+  try {$('ballColor').value=localStorage.getItem('ball-color')||'auto'} catch {}
+  tracker=new BallTracker($('ballColor').value)
+  done=callback
+  counter=new Counter()
+  clearRally()
+  elapsed=0
+  stamp=null
+  bar.max=prefs.goal
+  $('fps').textContent=''
+  $('mode').textContent=demo?'球路演示':fileURL?'视频计数':'垫球训练'
+  refresh(0)
+  prepare()
+}
+
+return {openTraining,closeTraining}
+})();
+
+
+
+
+
+const $=id=>document.getElementById(id)
+let prefs=read('settings',{goal:20,bones:true,facing:'environment',delay:3})
+let records=[],filtered=[],page,current,saved,syncing=false,toastTimer
+let pending=read('pending',[])
+function toast(text) {
+  $('toast').textContent=text
+  $('toast').hidden=false
+  clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>$('toast').hidden=true,2800)
+}
+function online(ok) {
+  $('connection').textContent=ok?'本机识别':'当前离线'
+}
+function stats(target,values) {
+  target.replaceChildren()
+  for(const [label,value] of values){
+    const box=document.createElement('div'),n=document.createElement('strong'),desc=document.createElement('small')
+    n.textContent=value
+    desc.textContent=label
+    box.append(n,desc)
+    target.append(box)
+  }
+}
+function renderHome() {
+  $('target').textContent=prefs.goal+' 次'
+  const today=records.filter(r=>!r.demo && day(r.created_at)===day(Date.now()))
+  const sum=k=>today.reduce((n,r)=>n+r[k],0)
+  stats($('today'),[['垫球次数',sum('count')],['训练时长',clock(sum('duration'))],['训练组数',today.length]])
+}
+function renderList() {
+  const list=$('list')
+  list.replaceChildren()
+  const type=$('type').value,date=$('date').value
+  filtered=records.filter(r=>(type==='all'||(type==='demo')===Boolean(r.demo)) && (!date||day(r.created_at)===date))
+  $('export').disabled=!filtered.length
+  if(!filtered.length) list.textContent=records.length?'没有符合条件的记录':'暂无记录，完成一组训练后点击「保存记录」。'
+  for(const r of filtered){
+    const button=document.createElement('button')
+    button.className='row entry'
+    const span=document.createElement('span'),desc=document.createElement('small'),n=document.createElement('b')
+    span.textContent=dateTime(r.created_at)+(r.demo?' · 演示':'')
+    desc.textContent=clock(r.duration)+'　'+r.frequency.toFixed(1)+' 次/分'
+    span.append(desc)
+    n.textContent=r.count+' 次'
+    button.append(span,n,'›')
+    button.onclick=async()=>{
+      try {
+        const detail=await api('/'+r.id)
+        if(page==='history') result(detail,true)
+      } catch {toast('无法读取记录，请刷新后重试')}
+    }
+    list.append(button)
+  }
+}
+let revision=0
+async function reload(){
+  const id=++revision
+  try {
+    const data=await api()
+    if(id!==revision) return
+    records=data
+    online(true)
+    renderHome()
+    renderList()
+  } catch {
+    online(false)
+    if(page==='history') $('list').textContent='读取失败，请允许网站访问本机存储。'
+    if(page==='home') $('today').textContent='暂时无法读取今日统计'
+  }
+}
+function show(name) {
+  page=name
+  for (const el of document.querySelectorAll('main section')) el.hidden=el.id!==name
+  document.body.classList.toggle('running',name==='training')
+  for (const a of document.querySelectorAll('nav a')) a.classList.toggle('active',a.hash==='#'+name)
+  window.scrollTo(0,0)
+  if (name==='settings') {
+    for(const id of ['facing','goal','delay']) $(id).value=prefs[id]
+    $('bones').checked=prefs.bones
+  }
+  if(['history','home'].includes(name)) reload()
+}
+function route(){
+  if(page==='training') closeTraining()
+  const name=location.hash.slice(1)
+  show(['settings','history'].includes(name)?name:'home')
+}
+function go(name) {
+  if(location.hash==='#'+name) route()
+  else location.hash=name
+}
+for(const a of document.querySelectorAll('header a,.return')) a.onclick=e=>{
+  e.preventDefault()
+  if(page==='training'&&!confirm('离开将放弃这组训练，确定离开吗？')) return
+  if(page==='result'&&!saved&&!confirm('训练尚未保存，确定离开吗？')) return
+  go(a.hash.slice(1))
+}
+window.onhashchange=route
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  prefs={goal:Number($('goal').value),delay:Number($('delay').value),bones:$('bones').checked,facing:$('facing').value}
+  toast(write('settings',prefs)?'训练设置已保存':'设置仅本次生效')
+  renderHome()
+  go('home')
+}
+
+function train(demo,file=null) {
+  show('training')
+  openTraining(prefs,demo,data=>data?result(data,false):go('home'),file)
+}
+$('prepare').onclick=()=>train(false)
+$('demo').onclick=()=>train(true)
+$('importVideo').onclick=()=>$('clip').click()
+$('clip').onchange=()=>{
+  const file=$('clip').files[0]
+  $('clip').value=''
+  if(file) train(false,file)
+}
+function result(data,detail){
+  current=data
+  saved=detail
+  show('result')
+  $('resultTitle').textContent=detail?'记录详情':'本组训练完成'
+  $('tag').textContent=data.demo?'模拟演示':data.device==='本机视频'?'视频计数':'正式训练'
+  const rate=data.frequency??data.count*60/data.duration
+  stats($('summary'),[['垫球次数',data.count],['训练时长',clock(data.duration)],['次 / 分钟',rate.toFixed(1)]])
+  $('review').textContent=(data.demo?'演示数据不计入今日训练。':'')+
+    (data.count>=data.goal?'已达到 '+data.goal+' 次目标！':data.count?'距离目标还差 '+(data.goal-data.count)+' 次。':'未检测到完整往返。请检查球圈是否跟随球移动，或更换球面主色。')
+  $('note').value=data.note||''
+  $('note').readOnly=detail
+  $('recordInfo').textContent=dateTime(data.created_at)+'　'+data.device
+  $('again').textContent=data.device==='本机视频'?'另选视频':'再练一组'
+  $('save').hidden=detail
+  $('save').disabled=false
+  $('save').textContent='保存记录'
+  $('remove').hidden=!detail
+}
+$('again').onclick=()=>{
+  if(!saved&&!confirm('本组还未保存，确定开始下一组吗？')) return
+  if(current.device==='本机视频') $('clip').click()
+  else train(Boolean(current.demo))
+}
+$('remove').onclick=async()=>{
+  if(!confirm('确定删除这条训练记录吗？删除后无法恢复。')) return
+  try {
+    await api('/'+current.id,'DELETE')
+    toast('记录已删除')
+    go('history')
+  } catch {toast('删除失败，请刷新后重试')}
+}
+function pendingUI(){
+  $('pending').hidden=!pending.length
+  $('pending').querySelector('span').textContent=pending.length+' 组训练待同步'
+}
+async function sync() {
+  if(syncing||!pending.length) return
+  syncing=true
+  try {
+    for(const data of [...pending]) {
+      await api('','POST',data)
+      pending=pending.filter(r=>r.client_id!==data.client_id)
+      write('pending',pending)
+    }
+    toast('训练记录已同步')
+    await reload()
+  } catch {toast('暂未同步，数据仍保存在本机')}
+  finally {syncing=false;pendingUI()}
+}
+$('save').onclick=async()=>{
+  const data=current
+  data.note=$('note').value.trim()
+  $('save').disabled=true
+  $('note').readOnly=true
+  try {
+    await api('','POST',data)
+    online(true)
+    toast('已保存到本机记录')
+  } catch(e) {
+    const next=[...pending,data]
+    if(e.status===400||e.status===413||!write('pending',next)){
+      toast(e.status?e.message:'保存失败，恢复网络后请重试')
+      $('save').disabled=false
+      $('note').readOnly=false
+      return
+    }
+    pending=next
+    pendingUI()
+    online(false)
+    toast('已暂存本机，网络恢复后同步')
+  }
+  if(data===current) {
+    saved=true
+    $('save').textContent='已保存'
+  }
+}
+$('sync').onclick=sync
+$('type').onchange=$('date').onchange=renderList
+$('clear').onclick=()=>{$('type').value='all';$('date').value='';renderList()}
+$('export').onclick=()=>exportCsv(filtered)
+window.ononline=()=>{online(true);sync();reload()}
+window.onoffline=()=>online(false)
+setInterval(()=>{if(navigator.onLine && pending.length) sync()},30000)
+pendingUI()
+renderHome()
+route()
+sync()
+
+$('prepare').disabled=false; $('demo').disabled=false; $('startup').hidden=true;
+})();
+</script>
+<script>
+// 同源、同目录加载。普通局域网 HTTP 允许用系统相机录完后再计数。
+;(()=>{
+  const byId=id=>document.getElementById(id)
+  const line=byId('cacheLine'), info=byId('cacheInfo'), retry=byId('cacheAgain')
+  if(!window.isSecureContext){
+    byId('prepare').lastChild.textContent='录制视频'
+    byId('prepare').onclick=()=>{
+      const input=byId('clip')
+      input.setAttribute('capture','environment')
+      input.click()
+    }
+    byId('importVideo').onclick=()=>{
+      byId('clip').removeAttribute('capture')
+      byId('clip').click()
+    }
+    info.textContent='同一 Wi-Fi 下可录制或选择视频，录完再计数。实时计数请用 HTTPS 入口。'
+    return
+  }
+  if(!('serviceWorker' in navigator) || !('caches' in window)){
+    info.textContent='当前浏览器仅支持在线使用。'
+    return
+  }
+  let busy=false
+  async function prepareOffline(){
+    if(busy)return
+    busy=true
+    retry.hidden=true
+    line.removeAttribute('data-ready')
+    info.textContent='正在准备离线计数，首次加载请保持网页打开…'
+    let timeout
+    try{
+      let reg=await navigator.serviceWorker.getRegistration('./')
+      if(!reg || reg.scope!==new URL('./',location.href).href)
+        reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+      else reg.update().catch(()=>{})
+      const ready=await navigator.serviceWorker.ready
+      const {FilesetResolver}=await import('./static/vendor/vision_bundle.js')
+      const simd=await FilesetResolver.isSimdSupported()
+      const channel=new MessageChannel()
+      await new Promise((resolve,reject)=>{
+        timeout=setTimeout(reject,110000)
+        channel.port1.onmessage=({data})=>{
+          if(data.error)reject()
+          else if(data.done)resolve()
+          else info.textContent='正在准备离线计数 · '+data.n+' / '+data.total+'，请保持网页打开'
+        }
+        ready.active.postMessage({type:'download',simd},[channel.port2])
+      })
+      channel.port1.close()
+      line.setAttribute('data-ready','')
+      info.textContent='离线已就绪 · 在此浏览器收藏本页，断网也能训练'
+    }catch{
+      info.textContent='离线资源未备齐。可在线使用，联网后点重试。'
+      retry.hidden=false
+    }finally{
+      clearTimeout(timeout)
+      busy=false
+    }
+  }
+  retry.onclick=prepareOffline
+  window.addEventListener('online',()=>{if(!retry.hidden)prepareOffline()})
+  navigator.serviceWorker.addEventListener('controllerchange',prepareOffline)
+  prepareOffline()
+})()
+
+</script>
+</body></html>
